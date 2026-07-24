@@ -8,11 +8,15 @@ type Todo = {
   isCompleted: boolean;
 };
 const TodoPage = () => {
-  const [todos, setTodos] = useState<Todo[]>(() => {
-    const savedTodos = localStorage.getItem("todos");
+const [todos, setTodos] = useState<Todo[]>([]);
 
-    return savedTodos ? JSON.parse(savedTodos) : [];
-  });
+useEffect(() => {
+  const savedTodos = localStorage.getItem("todos");
+
+  if (savedTodos) {
+    setTodos(JSON.parse(savedTodos));
+  }
+}, []);
 
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
